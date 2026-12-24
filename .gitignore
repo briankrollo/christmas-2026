@@ -1,0 +1,5 @@
+.DS_Store
+# Original camera files stay on this Mac: they can contain location data.
+photos/*
+!photos/[1-9].jpg
+!photos/thumbs/

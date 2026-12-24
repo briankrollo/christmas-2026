@@ -56,6 +56,8 @@
     transition: transform .2s;
   }
   .grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* Wide group shots where a square crop would cut someone off. */
+  .grid img.whole { object-fit: contain; }
   .grid button:hover { transform: scale(1.03); }
   button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
@@ -104,17 +106,17 @@
   <p class="from">From the Rollos</p>
 </header>
 
-<!-- To swap a photo, replace the matching file in photos/ and update its alt text. -->
+<!-- Each photo has a grid copy in photos/thumbs/ and a larger copy in photos/, with the same number. -->
 <main class="grid">
-  <button type="button"><img src="photos/1.jpg" alt="Photo 1"></button>
-  <button type="button"><img src="photos/2.jpg" alt="Photo 2"></button>
-  <button type="button"><img src="photos/3.jpg" alt="Photo 3"></button>
-  <button type="button"><img src="photos/4.jpg" alt="Photo 4"></button>
-  <button type="button"><img src="photos/5.jpg" alt="Photo 5"></button>
-  <button type="button"><img src="photos/6.jpg" alt="Photo 6"></button>
-  <button type="button"><img src="photos/7.jpg" alt="Photo 7"></button>
-  <button type="button"><img src="photos/8.jpg" alt="Photo 8"></button>
-  <button type="button"><img src="photos/9.jpg" alt="Photo 9"></button>
+  <button type="button"><img src="photos/thumbs/1.jpg" alt="Three of us in winter hats among lit Christmas trees" class="whole"></button>
+  <button type="button"><img src="photos/thumbs/2.jpg" alt="Three of us in front of a cathedral on a sunny day" style="object-position: 50% 100%"></button>
+  <button type="button"><img src="photos/thumbs/3.jpg" alt="All five of us overlooking a city of red rooftops" class="whole"></button>
+  <button type="button"><img src="photos/thumbs/4.jpg" alt="The two of us on a beach under a pink sunset"></button>
+  <button type="button"><img src="photos/thumbs/5.jpg" alt="All five of us at a holiday dinner with a poinsettia on the table"></button>
+  <button type="button"><img src="photos/thumbs/6.jpg" alt="Three of us on a cliff above the sea" style="object-position: 86% 50%"></button>
+  <button type="button"><img src="photos/thumbs/7.jpg" alt="Four of us waiting on a station bench with our bags" style="object-position: 50% 80%"></button>
+  <button type="button"><img src="photos/thumbs/8.jpg" alt="Our two cats, one black and one tabby, on a patchwork quilt" style="object-position: 40% 50%"></button>
+  <button type="button"><img src="photos/thumbs/9.jpg" alt="The two of us by the water at sunset"></button>
 </main>
 
 <dialog aria-label="Larger photo">
@@ -132,7 +134,7 @@
 
   function show(i) {
     current = (i + photos.length) % photos.length;
-    large.src = photos[current].src;
+    large.src = `photos/${current + 1}.jpg`;
     large.alt = photos[current].alt;
   }
 
