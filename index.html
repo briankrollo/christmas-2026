@@ -134,7 +134,8 @@
 
   function show(i) {
     current = (i + photos.length) % photos.length;
-    large.src = `photos/${current + 1}.jpg`;
+    // Raise v when replacing a photo, so browsers don't show a saved old copy.
+    large.src = `photos/${current + 1}.jpg?v=2`;
     large.alt = photos[current].alt;
   }
 
